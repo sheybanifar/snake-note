@@ -45,4 +45,11 @@ class NoteDetailView(LoginRequiredMixin, DetailView):
         return self.model.note_manager.for_user(user=self.request.user)
 
 class NoteUpdateView(LoginRequiredMixin, UpdateView):
-    pass
+    model = Note
+    form_class = NoteCreateForm
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs.update({'user': self.kwargs})
+
+        return kwargs
