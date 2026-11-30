@@ -47,6 +47,7 @@ class NoteDetailView(LoginRequiredMixin, DetailView):
 class NoteUpdateView(LoginRequiredMixin, UpdateView):
     model = Note
     form_class = NoteCreateForm
+    template_name = 'notes/update_note.html'
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
