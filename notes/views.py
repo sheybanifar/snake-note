@@ -53,3 +53,6 @@ class NoteUpdateView(LoginRequiredMixin, UpdateView):
         kwargs.update({'user': self.request.user})
 
         return kwargs
+
+    def get_queryset(self):
+        return self.model.note_manager.for_user(user=self.request.user)
