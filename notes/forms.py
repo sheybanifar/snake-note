@@ -25,6 +25,9 @@ class NoteCreateForm(forms.ModelForm):
         if self.user:
             self.fields['existing_category'].queryset = Category.objects.filter(user=self.user)
 
+        if self.instance:
+            self.initial = {'existing_category': self.}
+
     def clean(self):
         super().clean()
 
