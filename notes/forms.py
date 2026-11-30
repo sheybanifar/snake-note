@@ -39,6 +39,12 @@ class NoteCreateForm(forms.ModelForm):
                 'Error! You should select a category, or create one!'
             )
 
+        elif existing and new_category:
+            self.add_error(
+                None,
+                'Error! you can only select an existing category or create one. try again.'
+                )
+
         if existing:
             self.cleaned_data['final_category'] = existing
         else:
