@@ -59,10 +59,11 @@ class NoteCreateForm(forms.ModelForm):
         if isinstance(cd_category, Category):
             instance.category = cd_category
         else:
-            instance.category = Category.objects.create(
-                name=cd_category, user=self.user
-            )
+            instance.category = Category(name=cd_category, user=self.user)
 
         if commit:
+            if instance.category.pk is None:
+                instance.category.save()
+
             instance.save()
         return instance
