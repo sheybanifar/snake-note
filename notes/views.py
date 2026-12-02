@@ -42,7 +42,7 @@ class NoteCreateView(LoginRequiredMixin, CreateView):
         except IntegrityError:
             form.add_error(
                 None,
-                'An error occured while saving your note. Try again.'
+                'An error occurred while saving your note. Try again.'
             )
 
             return self.form_invalid(form)
@@ -74,7 +74,7 @@ class NoteUpdateView(LoginRequiredMixin, UpdateView):
         except IntegrityError:
             form.add_error(
                 None,
-                'An error occured while updating your note. Try again.'
+                'An error occurred while updating your note. Try again.'
             )
 
             return self.form_invalid(form)
