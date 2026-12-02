@@ -67,3 +67,14 @@ class NoteUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_queryset(self):
         return self.model.note_manager.for_user(user=self.request.user)
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except IntegrityError:
+            form.add_error(
+                None,
+                'An error occured while updating your note. Try again.'
+            )
+
+            return self.form_invalid(form)
