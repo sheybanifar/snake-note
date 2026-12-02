@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.views.generic import CreateView, ListView, DetailView, UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse, reverse_lazy
+from django.db import IntegrityError
 
 from .models import Note
 from .forms import NoteCreateForm
@@ -35,7 +36,16 @@ class NoteCreateView(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
-        return super().form_valid(form)
+
+        try:
+            return super().form_valid(form)
+        except IntegrityError:
+            form.add_error(
+                None,
+                'An error occured while saving your note. Try again.'
+            )
+
+            return self.form_invalid(form)
 
 class NoteDetailView(LoginRequiredMixin, DetailView):
     model = Note

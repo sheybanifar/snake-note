@@ -1,5 +1,5 @@
 from django import forms
-from django.db import IntegrityError, transaction
+from django.db import transaction
 
 from .models import Note, Category
 
@@ -63,12 +63,9 @@ class NoteCreateForm(forms.ModelForm):
             instance.category = Category(name=cd_category, user=self.user)
 
         if commit:
-            try:
-                with transaction.atomic():
-                    if instance.category.pk is None:
-                        instance.category.save()
+            with transaction.atomic():
+                if instance.category.pk is None:
+                    instance.category.save()
 
-                    instance.save()
-            except IntegrityError:
-                pass
+                instance.save()
         return instance
