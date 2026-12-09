@@ -31,4 +31,7 @@ class NoteCreateViewTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        
+        mocked_save.assert_called_once()
+
+        self.assertFalse(Category.objects.exists())
+        self.assertFalse(Note.note_manager.exists())
