@@ -35,7 +35,14 @@ class Note(models.Model):
     category = models.ForeignKey(
         'Category',
         on_delete=models.PROTECT,
-        related_name='notes')
+        related_name='notes'
+    )
+    deleted_at = models.DateTimeField(
+        verbose_name='Deleted_at',
+        null=True,
+        blank=True,
+        default=None
+    )
 
     def save(self, *args, **kwargs):
         if not self.slug:
