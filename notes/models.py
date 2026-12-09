@@ -38,7 +38,7 @@ class Note(models.Model):
         related_name='notes'
     )
     deleted_at = models.DateTimeField(
-        verbose_name='Deleted_at',
+        verbose_name='Deleted at',
         null=True,
         blank=True,
         default=None
