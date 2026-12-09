@@ -19,6 +19,12 @@ class NoteQuerySet(models.QuerySet):
         
         return self.filter(Q(title__icontains=query) | Q(body__icontains=query))
 
+    def active(self):
+        return self.filter(deleted_at__isnull=True)
+
+    def trashed(self):
+        return self.filter(deleted_at__isnull=False)
+
 NoteManager = models.Manager.from_queryset(NoteQuerySet)
 
 class Note(models.Model):

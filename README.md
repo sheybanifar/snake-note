@@ -20,10 +20,15 @@
 
 
 
+* ###### Confidentiality
+
+  * Avoid storing vital data in project source code (python-decouple module \& similar modules)
+
+
+
 ##### Bugs
 
 
 
-* In save() method of NoteCreateView, new category object may be saved in database without considering "if commit == True". Saving multiple related object should be reviewed.
 * notes/forms/NoteCreateForm/clean() method: 'final\_category' will be assigned without any condition.
 
