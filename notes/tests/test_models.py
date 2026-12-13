@@ -28,9 +28,6 @@ class NoteTests(TestCase):
             deleted_at=timezone.now()
         )
 
-        note1.save()
-        note2.save()
-
         active_note = Note.note_manager.for_user(self.user).active().get()
         trashed_note = Note.note_manager.for_user(self.user).trashed().get()
 
