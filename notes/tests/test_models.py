@@ -12,7 +12,7 @@ class NoteTests(TestCase):
         user2 = User.objects.create_user(username='u2', password='12345')
 
         category = Category.objects.create(name='general', user=user1)
-        category = Category.objects.create(name='work', user=user2)
+        category2 = Category.objects.create(name='work', user=user2)
 
         Note.note_manager.create(
             owner=user1,
@@ -31,13 +31,13 @@ class NoteTests(TestCase):
             owner=user2,
             title='active note user2',
             body='active note contents',
-            category=category,
+            category=category2,
         )
         Note.note_manager.create(
             owner=user2,
             title='trashed note user2',
             body='trashed note contents',
-            category=category,
+            category=category2,
             deleted_at=timezone.now()
         )
 
@@ -63,7 +63,7 @@ class NoteTests(TestCase):
         user2 = User.objects.create_user(username='u2', password='12345')
 
         category = Category.objects.create(name='general', user=user1)
-        category = Category.objects.create(name='work', user=user2)
+        category2 = Category.objects.create(name='work', user=user2)
 
         Note.note_manager.create(
             owner=user1,
@@ -82,13 +82,13 @@ class NoteTests(TestCase):
             owner=user2,
             title='active note user2',
             body='active note contents',
-            category=category,
+            category=category2,
         )
         Note.note_manager.create(
             owner=user2,
             title='trashed note user2',
             body='trashed note contents',
-            category=category,
+            category=category2,
             deleted_at=timezone.now()
         )
 
