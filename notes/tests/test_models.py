@@ -11,7 +11,8 @@ class NoteTests(TestCase):
         user1 = User.objects.create_user(username='u1',password='1234')
         user2 = User.objects.create_user(username='u2', password='12345')
 
-        category = Category.objects.create('general')
+        category = Category.objects.create(name='general', user=user1)
+        category = Category.objects.create(name='work', user=user2)
 
         Note.note_manager.create(
             owner=user1,
@@ -61,7 +62,8 @@ class NoteTests(TestCase):
         user1 = User.objects.create_user(username='u1',password='1234')
         user2 = User.objects.create_user(username='u2', password='12345')
 
-        category = Category.objects.create('general')
+        category = Category.objects.create(name='general', user=user1)
+        category = Category.objects.create(name='work', user=user2)
 
         Note.note_manager.create(
             owner=user1,
@@ -90,8 +92,8 @@ class NoteTests(TestCase):
             deleted_at=timezone.now()
         )
 
-        query1 = Note.note_manager.for_user(self.user1).active()
-        query2 = Note.note_manager.for_user(self.user2).active()
+        query1 = Note.note_manager.for_user(user1).active()
+        query2 = Note.note_manager.for_user(user2).active()
 
         self.assertQuerySetEqual(
             query1,
@@ -108,16 +110,18 @@ class NoteTests(TestCase):
     def test_change_queryset_chaining_order(self):
         User = get_user_model()
         
-        self.user = User.objects.create_user(username='u1',password='1234')
+        user = User.objects.create_user(username='u1',password='1234')
+        category = Category.objects.create(name='general', user=user)
 
         Note.note_manager.create(
-            owner=self.user,
+            owner=user,
             title='trashed note',
             body='trashed note contents',
+            category=category,
             deleted_at=timezone.now()
         )
 
-        first_for_user = Note.note_manager.for_user(self.user).trashed()
-        first_trashed = Note.note_manager.trashed().for_user(self.user)
+        first_for_user = Note.note_manager.for_user(user).trashed()
+        first_trashed = Note.note_manager.trashed().for_user(user)
 
         self.assertQuerySetEqual(first_for_user, first_trashed)
