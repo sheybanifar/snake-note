@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.views.generic import CreateView, ListView, DetailView, UpdateView
+from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse, reverse_lazy
 from django.db import IntegrityError
@@ -78,3 +78,13 @@ class NoteUpdateView(LoginRequiredMixin, UpdateView):
             )
 
             return self.form_invalid(form)
+
+class NoteDeleteView(LoginRequiredMixin, DeleteView):
+    model = Note
+    success_url = reverse_lazy('notes:note_list')
+
+    def get_queryset(self):
+        return Note.note_manager.active().for_user(user=self.request.user)
+
+    def form_valid(self, form):
+        pass

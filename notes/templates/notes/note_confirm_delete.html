@@ -1,0 +1,16 @@
+{% extends "accounts/dashboard.html" %}
+
+{% block title %}Confirm deletion{% endblock %}
+
+{% block content %}
+<h1>Delete Note</h1>
+
+<p>Are you sure you want to delete "{{ object.title }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Delete</button>
+</form>
+
+<a href="{{ object.get_absolute_url }}">Cancel</a>
+{% endblock %}
