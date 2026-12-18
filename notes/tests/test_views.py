@@ -35,3 +35,23 @@ class NoteCreateViewTests(TestCase):
 
         self.assertFalse(Category.objects.exists())
         self.assertFalse(Note.note_manager.exists())
+
+class NoteDeleteViewTests(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.user = User(username='omid', password='1234')
+
+        note_category = Category.objects.create(name='private', user=self.user)
+        note = Note.note_manager.create(
+            owner=self.user,
+            title='new note',
+            body='this is a sample note',
+            category=note_category,
+        )
+
+        self.url = reverse(
+            'notes:note_delete'
+        )
+
+    def test_normal_behavior_of_get_method(self):
+        
