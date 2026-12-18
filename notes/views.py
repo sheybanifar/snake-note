@@ -85,6 +85,3 @@ class NoteDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_queryset(self):
         return Note.note_manager.active().for_user(user=self.request.user)
-
-    def form_valid(self, form):
-        pass
