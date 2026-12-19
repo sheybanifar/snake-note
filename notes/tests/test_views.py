@@ -39,7 +39,7 @@ class NoteCreateViewTests(TestCase):
 class NoteDeleteViewTests(TestCase):
     def setUp(self):
         User = get_user_model()
-        self.user = User(username='omid', password='1234')
+        self.user = User.objects.create_user(username='omid', password='1234')
 
         note_category = Category.objects.create(name='private', user=self.user)
         note = Note.note_manager.create(
@@ -50,8 +50,20 @@ class NoteDeleteViewTests(TestCase):
         )
 
         self.url = reverse(
-            'notes:note_delete'
+            'notes:note_delete',
+            kwargs={'slug': note.slug}
         )
 
-    def test_normal_behavior_of_get_method(self):
+    def test_behavior_of_get_method(self):
+        response = self.client.get(self.url)
         
+        existing_note = Note.note_manager.active().for_user(self.user)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'notes/note_confirm_delete.html')
+
+        self.assertQuerySetEqual(
+            existing_note,
+            ['new note'],
+            transform=lambda note: note.title
+            )
