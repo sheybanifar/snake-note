@@ -43,7 +43,7 @@ class NoteDeleteViewTests(TestCase):
         self.client.force_login(self.user)
         
         note_category = Category.objects.create(name='private', user=self.user)
-        note = Note.note_manager.create(
+        self.note = Note.note_manager.create(
             owner=self.user,
             title='new note',
             body='this is a sample note',
@@ -52,7 +52,7 @@ class NoteDeleteViewTests(TestCase):
 
         self.url = reverse(
             'notes:note_delete',
-            kwargs={'slug': note.slug}
+            kwargs={'slug': self.note.slug}
         )
 
     def test_behavior_of_get_method(self):
@@ -68,3 +68,14 @@ class NoteDeleteViewTests(TestCase):
             ['new note'],
             transform=lambda note: note.title
             )
+
+    def test_behavior_of_post_method(self):
+        response = self.client.post(self.url)
+
+        self.assertRedirects(
+            response,
+            reverse('notes:note_list'),
+            status_code=302,
+        )
+
+        self.assertFalse(Note.note_manager.filter(pk=self.note.pk).exists())
