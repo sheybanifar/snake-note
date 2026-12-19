@@ -40,7 +40,8 @@ class NoteDeleteViewTests(TestCase):
     def setUp(self):
         User = get_user_model()
         self.user = User.objects.create_user(username='omid', password='1234')
-
+        self.client.force_login(self.user)
+        
         note_category = Category.objects.create(name='private', user=self.user)
         note = Note.note_manager.create(
             owner=self.user,
